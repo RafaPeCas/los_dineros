@@ -1,24 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Calculadora Financiera</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/index.css') }}">
 </head>
-<body>
-    <h1>Conversor de divisas</h1>
 
+<body>
+    <h1>Calculadora Financiera</h1>
+
+    <h2>Conversor de divisas</h2>
     <form method="POST">
+        <input type="hidden" name="convert_currency" value="1">
         <input type="number" step="0.01" name="amount" placeholder="Cantidad" required>
         <input type="text" name="from_currency" placeholder="Moneda origen (USD, EUR...)" required>
         <input type="text" name="to_currency" placeholder="Moneda destino (USD, EUR...)" required>
         <button type="submit">Convertir</button>
     </form>
-
     {% if result is not none %}
-        <h2>Resultado: {{ result | round(2) }}</h2>
+    <p>Resultado: {{ result | round(2) }}</p>
     {% endif %}
-    <button><a href="/about">about</a></button>
+
+    <h2>Interés simple y compuesto</h2>
+    <form method="POST">
+        <input type="hidden" name="calc_interest" value="1">
+        <input type="number" step="0.01" name="interest_amount" placeholder="Cantidad inicial" required>
+        <input type="number" step="0.01" name="interest_tir" placeholder="TIR anual (%)" required>
+
+        <label for="interest_from_currency">Moneda inicial:</label>
+        <select name="interest_from_currency" id="interest_from_currency" required>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="USD">USD</option>
+        </select>
+
+        <label for="interest_to_currency">Convertir a:</label>
+        <select name="interest_to_currency" id="interest_to_currency" required>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="USD">USD</option>
+        </select>
+
+        <button type="submit">Calcular</button>
+    </form>
+
+    {% if annual is not none %}
+        <p>Interés anual: {{ annual | round(2) }} {{ request.form['interest_from_currency'] }}</p>
+        <p>Interés diario: {{ diario | round(4) }} {{ request.form['interest_from_currency'] }}</p>
+        <p>Capitalización diaria: {{ compuesto | round(2) }} {{ request.form['interest_from_currency'] }}</p>
+        {% if compuesto_converted is not none %}
+            <p>Capitalización diaria en {{ request.form['interest_to_currency'] }}: {{ compuesto_converted | round(2) }}</p>
+        {% endif %}
+    {% endif %}
+
+
+    <h2>Valor futuro con aportaciones mensuales</h2>
+    <form method="POST">
+        <input type="hidden" name="calc_fv" value="1">
+        <input type="number" step="0.01" name="fv_principal" placeholder="Capital inicial" required>
+        <input type="number" step="0.01" name="fv_tir" placeholder="TIR anual (%)" required>
+        <input type="number" step="0.01" name="fv_monthly" placeholder="Aporte mensual" required>
+        <input type="number" step="0.01" name="fv_years" placeholder="Años" required>
+        <button type="submit">Calcular</button>
+    </form>
+    {% if fv_result is not none %}
+    <p>Valor futuro: {{ fv_result | round(2) }} €</p>
+    {% endif %}
+
+    <button><a href="/about">About</a></button>
 </body>
+
 </html>
