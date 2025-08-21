@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/index.css') }}">
+</head>
+<body>
+    <h1>Conversor de divisas</h1>
+
+    <form method="POST">
+        <input type="number" step="0.01" name="amount" placeholder="Cantidad" required>
+        <input type="text" name="from_currency" placeholder="Moneda origen (USD, EUR...)" required>
+        <input type="text" name="to_currency" placeholder="Moneda destino (USD, EUR...)" required>
+        <button type="submit">Convertir</button>
+    </form>
+
+    {% if result is not none %}
+        <h2>Resultado: {{ result | round(2) }}</h2>
+    {% endif %}
+    <button><a href="/about">about</a></button>
+</body>
+</html>
